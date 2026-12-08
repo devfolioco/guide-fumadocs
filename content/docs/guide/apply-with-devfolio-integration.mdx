@@ -45,8 +45,8 @@ Don't forget to replace **YOUR-HACKATHON-SLUG** with your hackathon's actual slu
 ></div>
 ```
 
-<Callout title="Warning" type="warn">
-Even after adding the code, the button **won't be visible** right away. For it to be visible, your hackathon must be verified on Devfolio.
+<Callout title="Note" type="info">
+Until your hackathon is verified on Devfolio, the button shows **Applications open soon** and can't be clicked. It starts taking applications as soon as the hackathon is verified. See [What visitors see](#what-visitors-see).
 </Callout>
 
 ## Button Settings
@@ -58,13 +58,30 @@ Even after adding the code, the button **won't be visible** right away. For it t
 
 #### Customisation via the `data-button-theme` attribute
 
-<img src="/assets/image (101).webp" alt="Themes for Apply with Devfolio Button" />
+<img src="/assets/apply-with-devfolio-themes.webp" alt="The Apply with Devfolio button in the light, dark and dark-inverted themes" />
+
+The button is sized to its label and sits centred in the space you give it. Keep that space 44px tall and at least 312px wide.
 
 <Callout title="Warning" type="error">
-As a security measure, we disable the button's functionality over website addresses other than the one you specify in the hackathon's setup.
+As a security measure, the button only works on the website address saved for your hackathon (under Brand integration in the organizer dashboard). On any other site it stays hidden.
 </Callout>
 
+## What visitors see
+
+The button changes with your hackathon's status and registration dates.
+
+<img src="/assets/apply-with-devfolio-states.webp" alt="The button's states: Apply with Devfolio, Applications open soon, Applications closed, and the localhost preview" />
+
+| Where the button is | What shows |
+| ------------------- | ---------- |
+| Your saved website, hackathon verified | **Apply with Devfolio**. Before registration opens it says **Applications open soon**, and after it closes, **Applications closed**. |
+| Your saved website, hackathon not verified yet | **Applications open soon**, and it can't be clicked. |
+| Localhost, while you build your site | A preview of the button, tagged **Preview**. Clicking it doesn't apply. |
+| Any other website | Nothing. |
+
 ## Debugging
+
+If the button doesn't show up, open your browser's console. The script logs a message starting with **(Apply with Devfolio)** that says why, for example a slug that doesn't match any hackathon, or a site that isn't the one saved for your hackathon.
 
 In case your website is not being verified, you can check for the following:
 
