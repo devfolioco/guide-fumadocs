@@ -1,6 +1,6 @@
 ---
 title: Apply with Devfolio Integration
-description: Quick steps for Apply with Devfolio Integration button
+description: Quick steps to add the Apply with Devfolio button to your website
 ---
 
 ## Step 1: Add the script
@@ -13,20 +13,7 @@ description: Quick steps for Apply with Devfolio Integration button
 
 * **Usage with React**
 
-If you're using React, load the SDK script dynamically for every page that has the 'Apply with Devfolio' button.
-
-```jsx
-React.useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://apply.devfolio.co/v2/sdk.js';
-    script.async = true;
-    script.defer = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    }
-}, []);
-```
+If you're using React, Next.js or another client-rendered framework, add the script once in your root HTML or layout (for example with Next.js's `<Script>`), not inside a component. It finds the button whenever it renders, on any page.
 
 ## Step 2: Specify button element(s)
 
@@ -45,6 +32,17 @@ Don't forget to replace **YOUR-HACKATHON-SLUG** with your hackathon's actual slu
 ></div>
 ```
 
+## Step 3: Save your website on Devfolio
+
+As a security measure, the button only works on the website address saved for your hackathon. Until it's saved, the button stays hidden on your site.
+
+The address is saved when you either:
+
+* add your website in the hackathon's setup, or
+* enter it under Brand integration in the organizer dashboard and click **Verify**.
+
+Once it's saved, the button can take up to a minute to appear. Both the `www.` and plain versions of the address work. Other addresses, like a preview deployment's, aren't saved, so the button stays hidden there.
+
 <Callout title="Note" type="info">
 Until your hackathon is verified on Devfolio, the button shows **Applications open soon** and can't be clicked. It starts taking applications as soon as the hackathon is verified. See [What visitors see](#what-visitors-see).
 </Callout>
@@ -62,10 +60,6 @@ Until your hackathon is verified on Devfolio, the button shows **Applications op
 
 The button is sized to its label and sits centred in the space you give it. Keep that space 44px tall and at least 312px wide.
 
-<Callout title="Warning" type="error">
-As a security measure, the button only works on the website address saved for your hackathon (under Brand integration in the organizer dashboard). On any other site it stays hidden.
-</Callout>
-
 ## What visitors see
 
 The button changes with your hackathon's status and registration dates.
@@ -76,15 +70,17 @@ The button changes with your hackathon's status and registration dates.
 | ------------------- | ---------- |
 | Your saved website, hackathon verified | **Apply with Devfolio**. Before registration opens it says **Applications open soon**, and after it closes, **Applications closed**. |
 | Your saved website, hackathon not verified yet | **Applications open soon**, and it can't be clicked. |
-| Localhost, while you build your site | A preview of the button, tagged **Preview**. Clicking it doesn't apply. |
-| Any other website | Nothing. |
+| `localhost`, while you build your site | A preview of the button, tagged **Preview**. Clicking it doesn't apply. |
+| A website that isn't saved for your hackathon yet | Nothing. |
 
 ## Debugging
 
 If the button doesn't show up, open your browser's console. The script logs a message starting with **(Apply with Devfolio)** that says why, for example a slug that doesn't match any hackathon, or a site that isn't the one saved for your hackathon.
 
-In case your website is not being verified, you can check for the following:
+The script only runs over `https://`, or on `localhost` while you build. It doesn't run on `127.0.0.1` or other local addresses.
 
-1. You've added an `https://` before your website URL
-2. Your slug value for the button is correct
-3. The sponsor `<img>` has the correct ALT tags
+If your website isn't being verified, check that:
+
+1. Your website URL starts with `https://`
+2. The slug in the button's `data-hackathon-slug` is correct
+3. The Devfolio logo's `<img>` has the alt text `DEVFOLIO LOGO`
